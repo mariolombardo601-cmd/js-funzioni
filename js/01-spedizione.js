@@ -15,7 +15,12 @@
 */
 
 // # La funzione
+function trovaStatoSpedizione(codice) {
+  if (codice === 1) return "In elaborazione";
+  else if (codice === 2) return "Spedito";
+  else if (codice === 3) return "Consegnato";
+  else return "Stato sconosciuto";
+}
 
-
-// # Le prove: una riga di console.log per ogni caso di "Come verifichi"
-
+const codiceDatoDaUtente = parseInt(prompt(`Dimmi codice stato della tua spedizione`));
+console.log(trovaStatoSpedizione(codiceDatoDaUtente));
