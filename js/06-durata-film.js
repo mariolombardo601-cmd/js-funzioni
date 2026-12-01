@@ -9,13 +9,23 @@
   Di che tipo?
 
   STEPS
-  1 -
-  2 -
-  3 -
+  1 -math floor da le ore intere 
+  2 -minutiTotali da il resto della divisione 
+  3 -poi andiamo a fare un controllo su singolare e sul plurale 
 */
 
 // # La funzione
+function formattaDurata(minutiTotali) {
+  const ore = Math.floor(minutiTotali / 60);
+  const minuti = minutiTotali % 60;
 
+  const testoOre = ore === 1 ? "1 ora" : `${ore} ore`;
+  const testoMinuti = minuti === 1 ? "1 minuto" : `${minuti} minuti`;
+
+  if (ore === 0) return testoMinuti;
+  if (minuti === 0) return testoOre;
+  return `${testoOre} e ${testoMinuti}`;
+}
 
 // # Le prove: una riga di console.log per ogni caso di "Come verifichi"
 
