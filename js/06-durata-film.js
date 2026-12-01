@@ -16,6 +16,9 @@
 
 // # La funzione
 function formattaDurata(minutiTotali) {
+  if (!Number.isInteger(minutiTotali) || minutiTotali < 0) {
+    return "durata non valida";
+  }
   const ore = Math.floor(minutiTotali / 60);
   const minuti = minutiTotali % 60;
 
@@ -26,6 +29,7 @@ function formattaDurata(minutiTotali) {
   if (minuti === 0) return testoOre;
   return `${testoOre} e ${testoMinuti}`;
 }
-
+const durataFilm = Number(prompt(`qunati minuti dura il film`));
+console.log(formattaDurata(durataFilm));
 // # Le prove: una riga di console.log per ogni caso di "Come verifichi"
 
